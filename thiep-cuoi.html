@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Việt Dũng & Như Quỳnh | Thiệp Cưới</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --red: #B71C1C; --red-light: #FCE4EC; --bg: #FFFFFF; --text: #212121; --text-light: #757575; --white: #FFFFFF; --gold: #D4A373; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Lato', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+h1,h2,h3 { font-family: 'Playfair Display', serif; }
+a { color: var(--red); text-decoration: none; }
+
+#cover { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 20px; transition: opacity 0.7s ease, visibility 0.7s ease; }
+.cover-content { max-width: 600px; }
+.names { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-style: italic; color: var(--red); margin-bottom: 10px; letter-spacing: 1px; }
+.symbol { font-size: 1.8rem; color: var(--red-light); margin: 20px 0; display: block; opacity: 0.6; }
+.date { font-size: 1.15rem; color: var(--text-light); margin-bottom: 40px; font-weight: 400; }
+.btn-open { background: var(--red); color: var(--white); border: none; padding: 15px 36px; font-size: 1rem; font-family: inherit; border-radius: 50px; cursor: pointer; font-weight: 600; letter-spacing: 1.5px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(183,28,28,0.2); }
+.btn-open:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(183,28,28,0.35); background: #8E0000; }
+
+#invitation { opacity: 0; visibility: hidden; position: fixed; inset: 0; overflow-y: auto; padding: 60px 20px; z-index: 50; transition: opacity 0.7s ease, visibility 0.7s ease; }
+#invitation.opened { opacity: 1; visibility: visible; }
+.card { max-width: 720px; margin: 0 auto; background: var(--white); border-radius: 30px; box-shadow: 0 25px 80px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid rgba(0,0,0,0.03); }
+.header { background: var(--red); color: var(--white); padding: 70px 40px 50px; text-align: center; position: relative; }
+.header::after { content: '❦'; position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); font-size: 2.5rem; color: var(--red); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+.couple-names { font-size: 3rem; font-style: italic; color: var(--white); margin-bottom: 14px; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.couple-date { font-size: 1.3rem; color: rgba(255,255,255,0.9); font-weight: 400; }
+.content { padding: 50px 40px; }
+.section { margin-bottom: 52px; }
+.section h2 { font-size: 1.5rem; color: var(--red); margin-bottom: 24px; text-transform: uppercase; letter-spacing: 2.5px; font-weight: 600; text-align: center; }
+.section-intro { font-style: italic; color: var(--text-light); line-height: 1.8; text-align: center; margin-bottom: 30px; font-size: 1.05rem; }
+
+.photo-gallery { display: flex; gap: 16px; justify-content: center; margin: 30px 0; flex-wrap: wrap; }
+.photo-item { width: 140px; height: 140px; border-radius: 50%; background: var(--red-light); overflow: hidden; border: 4px solid var(--white); box-shadow: 0 8px 24px rgba(0,0,0,0.08); object-fit: cover; display: flex; align-items: center; justify-content: center; color: var(--red); font-weight: 600; font-size: 0.85rem; }
+
+.countdown { display: flex; justify-content: center; gap: 14px; margin: 28px 0; flex-wrap: wrap; }
+.count-item { text-align: center; background: var(--red-light); padding: 18px 14px; border-radius: 18px; min-width: 78px; border: 1px solid rgba(183,28,28,0.08); }
+.count-number { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--red); display: block; line-height: 1; }
+.count-label { font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 6px; }
+
+.event-item { display: flex; gap: 18px; margin-bottom: 26px; align-items: flex-start; }
+.event-icon { width: 44px; height: 44px; background: var(--red-light); color: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.4rem; border: 2px solid var(--white); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.event-text h3 { color: var(--red); font-size: 1.15rem; margin-bottom: 5px; }
+.event-text p { color: var(--text-light); font-size: 0.98rem; line-height: 1.6; }
+
+.rsvp { background: var(--red-light); border-radius: 24px; padding: 44px 40px; text-align: center; margin-top: 20px; border: 1px solid rgba(183,28,28,0.08); }
+.rsvp h2 { color: var(--red); margin-bottom: 28px; font-size: 1.7rem; }
+.rsvp-form { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; text-align: left; }
+.rsvp-form input, .rsvp-form select, .rsvp-form textarea { width: 100%; padding: 14px 18px; border: 1px solid #dcdcdc; border-radius: 12px; font-family: inherit; font-size: 0.98rem; background: var(--white); transition: border 0.2s; }
+.rsvp-form input:focus, .rsvp-form select:focus, .rsvp-form textarea:focus { outline: none; border-color: var(--red); }
+.rsvp-form button { background: var(--red); color: var(--white); border: none; padding: 16px; border-radius: 12px; font-family: inherit; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s; letter-spacing: 1px; }
+.rsvp-form button:hover { background: #8E0000; transform: translateY(-2px); }
+#rsvp-msg { margin-top: 18px; font-size: 0.98rem; color: var(--red); font-weight: 600; display: none; text-align: center; }
+
+.music { position: fixed; bottom: 28px; right: 28px; z-index: 1000; }
+.music-btn { width: 60px; height: 60px; background: var(--white); border: none; border-radius: 50%; box-shadow: 0 6px 20px rgba(0,0,0,0.12); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; transition: all 0.2s; border: 2px solid var(--red-light); }
+.music-btn:hover { transform: scale(1.08); background: var(--red-light); }
+
+.footer-note { text-align: center; margin-top: 40px; color: var(--text-light); font-size: 0.85rem; letter-spacing: 0.5px; }
+
+@media (max-width: 640px) { .names { font-size: 2.2rem; } .content { padding: 32px 20px; } .header { padding: 50px 24px 35px; } .couple-names { font-size: 2.2rem; } .photo-item { width: 110px; height: 110px; } }
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="cover-content">
+    <div class="names">Việt Dũng & Như Quỳnh</div>
+    <span class="symbol">❦</span>
+    <div class="date">19-20 tháng 12, 2026</div>
+    <button class="btn-open" onclick="openInvitation()">Mở thiệp</button>
+  </div>
+</div>
+<div id="invitation">
+  <div class="card">
+    <div class="header">
+      <div class="couple-names">Việt Dũng & Như Quỳnh</div>
+      <div class="couple-date">19-20 tháng 12, 2026 &nbsp;|&nbsp; Quảng Ninh</div>
+    </div>
+    <div class="content">
+      <div class="photo-gallery">
+        <div class="photo-item">Việt Dũng</div>
+        <div class="photo-item">Như Quỳnh</div>
+      </div>
+      <div class="section">
+        <h2>Lời mời</h2>
+        <p class="section-intro">
+          Các quý vị được mời đến tham dự và chia sẻ niềm vui trong ngày cưới của chúng tôi.<br>
+          <span style="font-size: 0.9rem; font-style: normal; opacity: 0.9;">Gia đình hai bên: Mẹ Vũ Thị Lừng (nhà trai, Quảng Ninh) · Bố Nguyễn Hữu Động, Mẹ Trân Thị Thành (nhà gái, Quảng Ninh)</span>
+        </p>
+      </div>
+      <div class="section">
+        <h2>Thời gian còn lại</h2>
+        <div class="countdown" id="countdown">
+          <div class="count-item"><span class="count-number" id="days">00</span><span class="count-label">Ngày</span></div>
+          <div class="count-item"><span class="count-number" id="hours">00</span><span class="count-label">Giờ</span></div>
+          <div class="count-item"><span class="count-number" id="minutes">00</span><span class="count-label">Phút</span></div>
+          <div class="count-item"><span class="count-number" id="seconds">00</span><span class="count-label">Giây</span></div>
+        </div>
+        <div style="text-align:center; margin-top: 10px; font-size: 0.85rem; color: var(--text-light); font-style: italic;">
+          Âm lịch: 11-12 tháng 11
+        </div>
+      </div>
+      <div class="section">
+        <h2>Lễ đám cưới</h2>
+        <div class="event-item">
+          <div class="event-icon">🕰️</div>
+          <div class="event-text"><h3>Sáng 08:30</h3><p>Nhà gái: Bố Nguyễn Hữu Động, Mẹ Trân Thị Thành tại Quảng Ninh</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Tiệc cưới</h2>
+        <div class="event-item">
+          <div class="event-icon">🏨</div>
+          <div class="event-text"><h3>Trưa 12:00</h3><p>Số nhà 02A Khu Phố Tân Việt Phường An Sinh Thành Phố Quảng Ninh</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Xác nhận tham dự</h2>
+        <div class="rsvp">
+          <h2>RSVP</h2>
+          <form class="rsvp-form" id="rsvpForm">
+            <input type="text" placeholder="Họ và tên" required>
+            <select><option>Số lượng khách</option><option>1 khách</option><option>2 khách</option><option>3 khách</option><option>4 khách</option></select>
+            <textarea rows="3" placeholder="Lời nhắn cho cặp đôi (tùy chọn)"></textarea>
+            <button type="submit">Gửi xác nhận</button>
+          </form>
+          <div id="rsvp-msg">Cảm ơn bạn đã đồng hành với chúng tôi!</div>
+        </div>
+      </div>
+      <div class="footer-note">
+        Thiệp cưới điện tử &nbsp;❦&nbsp; Việt Dũng & Như Quỳnh
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="music">
+  <button class="music-btn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🎵</button>
+</div>
+
+<script>
+function openInvitation() {
+  document.getElementById('cover').style.opacity = '0';
+  setTimeout(() => { document.getElementById('cover').style.display = 'none'; }, 600);
+  const inv = document.getElementById('invitation');
+  inv.classList.add('opened');
+  startCountdown();
+}
+function startCountdown() {
+  const target = new Date('December 19, 2026 08:30:00').getTime();
+  const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const diff = target - now;
+    if (diff <= 0) { clearInterval(timer); document.getElementById('countdown').innerHTML = '<div style="text-align:center; color:var(--red); font-weight:700;">Đã đến ngày cưới!</div>'; return; }
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const s = Math.floor((diff % (1000*60)) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2,'0');
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+  }, 1000);
+}
+let musicOn = false;
+function toggleMusic() {
+  musicOn = !musicOn;
+  const btn = document.querySelector('.music-btn');
+  btn.textContent = musicOn ? '🔊' : '🎵';
+  btn.style.background = musicOn ? 'var(--red-light)' : 'var(--white)';
+  btn.style.color = musicOn ? 'var(--red)' : 'var(--text)';
+}
+document.getElementById('rsvpForm').onsubmit = function(e) {
+  e.preventDefault();
+  document.getElementById('rsvpForm').style.display = 'none';
+  document.getElementById('rsvp-msg').style.display = 'block';
+};
+</script>
+</body>
+</html>
